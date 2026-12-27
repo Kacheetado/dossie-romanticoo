@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2 Anos em Números — Kauã & Estefane</title>
+<meta name="claude:search" content="Site comemorativo de 2 anos de namoro de Kauã e Estefane, com estatísticas das conversas de WhatsApp: total de mensagens, palavras, gráficos de distribuição de mensagens por tamanho, por dia da semana e por mês, e indicadores de afeto. Visual romântico em tons de rosé e vinho, com cartões de estatísticas e gráficos de barras.">
+<style>
+:root{
+  --bg:#fffafb; --surface:#ffffff; --border:#fbcfe8; --border-soft:#fde4ec;
+  --text:#1e293b; --muted:#64748b; --accent:#be123c; --accent-dark:#9f1239; --accent-deep:#881337;
+  --card-bg:#fff1f2; --gradient:linear-gradient(135deg,#9f1239,#be123c 55%,#e11d48);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1216; --surface:#231419; --border:#4c1d2e; --border-soft:#3a1a26;
+    --text:#f1f5f9; --muted:#c1a8b0; --accent:#fb7185; --accent-dark:#f43f5e; --accent-deep:#fda4af;
+    --card-bg:#2a1620; --gradient:linear-gradient(135deg,#4c1d2e,#881337 55%,#9f1239);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1216; --surface:#231419; --border:#4c1d2e; --border-soft:#3a1a26;
+  --text:#f1f5f9; --muted:#c1a8b0; --accent:#fb7185; --accent-dark:#f43f5e; --accent-deep:#fda4af;
+  --card-bg:#2a1620; --gradient:linear-gradient(135deg,#4c1d2e,#881337 55%,#9f1239);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  line-height:1.55;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:20}
+nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:10; background:var(--surface); border-bottom:1px solid var(--border-soft);
+  display:flex; gap:4px; overflow-x:auto; padding:10px 14px; -webkit-overflow-scrolling:touch}
+nav a{white-space:nowrap; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:6px 10px; border-radius:20px}
+nav a:hover{color:var(--accent); background:var(--card-bg)}
+.hero{background:var(--gradient); color:#fff; padding:56px 20px 44px; text-align:center}
+.hero .kicker{font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; opacity:.9; margin:0 0 10px}
+.hero h1{font-size:clamp(26px,5vw,42px); margin:0 0 10px; line-height:1.15}
+.hero p{max-width:620px; margin:0 auto; opacity:.92; font-size:15px}
+main{max-width:980px; margin:0 auto; padding:36px 18px 60px}
+section{margin-bottom:52px; scroll-margin-top:70px}
+h2{font-size:20px; color:var(--accent-deep); border-bottom:2px solid var(--border); padding-bottom:8px; margin:0 0 18px}
+h3{font-size:15px; margin:28px 0 10px; color:var(--text)}
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px}
+.stat-card{background:var(--card-bg); border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center}
+.stat-card .num{font-size:24px; font-weight:800; color:var(--accent-dark); display:block}
+.stat-card .lbl{font-size:12px; color:var(--muted)}
+.note{border-left:4px solid var(--accent); background:var(--card-bg); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14px; margin:18px 0}
+table{width:100%; border-collapse:collapse; font-size:13.5px; margin:14px 0; background:var(--surface)}
+thead th{background:var(--accent-dark); color:#fff; text-align:left; padding:9px 10px; font-weight:600}
+th.num, td.num{text-align:right; font-variant-numeric:tabular-nums}
+tbody td{padding:8px 10px; border-bottom:1px solid var(--border-soft)}
+tbody tr.total td{font-weight:700; background:var(--card-bg)}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:14px 0}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px}
+.card b{color:var(--accent-dark)}
+.chart-box{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 10px 8px; margin:14px 0}
+.chart-box svg{display:block; width:100%; height:auto}
+.bar-label{font-size:10px; fill:var(--muted)}
+.bar-val{font-size:10px; font-weight:700; fill:var(--text)}
+.caption{font-size:12px; color:var(--muted); margin-top:4px}
+footer{text-align:center; padding:28px 18px 40px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--border-soft)}
+@media(max-width:600px){ table{font-size:12px} thead th, tbody td{padding:6px 7px} }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#geral">Visão Geral</a>
+  <a href="#literaria">Dimensão Literária</a>
+  <a href="#ritmo">Ritmo Temporal</a>
+  <a href="#afeto">Afeto &amp; Vocabulário</a>
+  <a href="#proximo">Tempo em Ligação</a>
+  <a href="#trilha">Trilha Sonora</a>
+</nav>
+
+<header class="hero">
+  <p class="kicker">Dossiê Comemorativo 💞 Kauã &amp; Estefane</p>
+  <h1>2 Anos em Números: A Nossa História em Dados</h1>
+  <p>Análise quantitativa, temporal e literária das conversas trocadas entre <strong>19/06/2024</strong> e <strong>23/07/2026</strong>.</p>
+</header>
+
+<main>
+
+<section id="geral">
+  <h2>1. Visão Geral Consolidada</h2>
+  <p>Considerando todo o intervalo analisado, o casal trocou um total de <strong>341.567 mensagens</strong>, somando mais de <strong>1,13 milhão de palavras</strong> e <strong>5,68 milhões de caracteres</strong>.</p>
+  <div class="stat-grid">
+    <div class="stat-card"><span class="num">341.567</span><span class="lbl">Mensagens totais</span></div>
+    <div class="stat-card"><span class="num">1,13 mi</span><span class="lbl">Palavras escritas</span></div>
+    <div class="stat-card"><span class="num">5,68 mi</span><span class="lbl">Caracteres</span></div>
+    <div class="stat-card"><span class="num">765</span><span class="lbl">Dias de relação</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Participante</th><th class="num">Mensagens</th><th class="num">%</th><th class="num">Palavras</th><th class="num">Média/texto</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Estefane</strong></td><td class="num">198.468</td><td class="num">58,11%</td><td class="num">523.551</td><td class="num">2,86 pal.</td></tr>
+      <tr><td><strong>Kauã</strong></td><td class="num">143.099</td><td class="num">41,89%</td><td class="num">608.668</td><td class="num">4,38 pal.</td></tr>
+      <tr class="total"><td>Total</td><td class="num">341.567</td><td class="num">100%</td><td class="num">1.132.219</td><td class="num">3,52 pal.</td></tr>
+    </tbody>
+  </table>
+  <p>Enquanto Estefane envia <strong>38,7% mais mensagens</strong> (ritmo ágil e fragmentado), as mensagens de Kauã são <strong>1,53× mais longas</strong> em palavras.</p>
+
+  <h3>Distribuição do Tamanho das Mensagens de Texto</h3>
+  <div class="chart-box"><div id="chartLen"></div></div>
+  <p class="caption">88,0% das 321.761 mensagens de texto possuem até 6 palavras.</p>
+</section>
+
+<section id="literaria">
+  <h2>2. Dimensão Literária e Escala Física</h2>
+  <p>Para visualizar o que significam <strong>1.132.219 palavras</strong> escritas juntos, o volume do histórico em comparações literárias e dimensões materiais:</p>
+  <div class="cards">
+    <div class="card"><b>A obra de Estefane</b><br>523.551 palavras — supera <em>Crime e Castigo</em> (~211 mil) e se aproxima do fôlego de <em>O Senhor dos Anéis</em>.</div>
+    <div class="card"><b>A obra de Kauã</b><br>608.668 palavras — equivale a 1,04× <em>Guerra e Paz</em>, de Tolstói (~587 mil).</div>
+    <div class="card"><b>A biblioteca conjunta do casal</b><br>1.132.219 palavras — supera os 7 livros de <em>Harry Potter</em> (~1,08 mi) e equivale a 45× <em>Romeu e Julieta</em>.</div>
+    <div class="card"><b>Em papel</b><br>Entre 2.264 e 3.774 folhas A4 — de 10,6 kg a 18,8 kg de papel sulfite.</div>
+    <div class="card"><b>Em linha reta</b><br>5.682.641 caracteres enfileirados formariam uma linha de 12,5 km a 13,6 km.</div>
+  </div>
+</section>
+
+<section id="ritmo">
+  <h2>3. Ritmo Temporal e Constância</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><span class="num">765</span><span class="lbl">Dias corridos</span></div>
+    <div class="stat-card"><span class="num">735</span><span class="lbl">Dias com conversa</span></div>
+    <div class="stat-card"><span class="num">96,1%</span><span class="lbl">Presença diária</span></div>
+    <div class="stat-card"><span class="num">30</span><span class="lbl">Dias sem mensagens</span></div>
+  </div>
+  <p class="note">Os dias sem mensagens não representam ausência: na maioria, foram encontros presenciais em que o celular ficou em segundo plano.</p>
+
+  <h3>Top 6 Meses de Maior Volume</h3>
+  <div class="chart-box"><div id="chartMonths"></div></div>
+  <p class="caption">Menores volumes: 06/2024 (50 msgs), 07/2026 (3.209 msgs) e 10/2025 (4.541 msgs).</p>
+
+  <h3>Distribuição por Dia da Semana</h3>
+  <div class="chart-box"><div id="chartWeek"></div></div>
+  <p class="caption">O domingo lidera com folga; o pico horário fica entre 22h (41.294 msgs) e 23h (38.179 msgs).</p>
+</section>
+
+<section id="afeto">
+  <h2>4. Indicadores de Afeto e Vocabulário</h2>
+  <table>
+    <thead><tr><th>Indicador</th><th class="num">Resultado</th><th>Detalhamento</th></tr></thead>
+    <tbody>
+      <tr><td><strong>"Te amo" / "amo você"</strong></td><td class="num">1.846</td><td>1.011 de Estefane e 835 de Kauã; primeiro registro em 25/07/2024 ("Te amo mil milhões").</td></tr>
+      <tr><td><strong>Retomadas de conversa (≥4h)</strong></td><td class="num">924</td><td>503 iniciadas por Estefane e 421 por Kauã.</td></tr>
+      <tr><td><strong>Palavras em destaque</strong></td><td class="num">Top termos</td><td><em>amor</em> (3.492), <em>amo</em> (2.275), <em>estou</em> (6.536), <em>entendi</em> (5.364), <em>quero</em> (4.419), <em>bom</em> (3.644).</td></tr>
+      <tr><td><strong>Dia de maior intensidade</strong></td><td class="num">2.937 msgs</td><td>20/04/2025, seguido por 07/02/2026 (1.852) e 21/04/2025 (1.797).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="proximo">
+  <h2>5. Tempo em Ligação</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><span class="num">1.492</span><span class="lbl">Ligações realizadas (com as não atendidas)</span></div>
+    <div class="stat-card"><span class="num">731</span><span class="lbl">Ligações atendidas</span></div>
+    <div class="stat-card"><span class="num">2h09m48s</span><span class="lbl">Duração média por ligação</span></div>
+    <div class="stat-card"><span class="num">459h25m</span><span class="lbl">Horas extras em chamada no Discord</span></div>
+  </div>
+  <p class="note">No total, foram <strong>2.040h48m48s</strong> em chamada entre WhatsApp e Discord — o equivalente a <strong>85 dias, 48 minutos e 48 segundos</strong> de voz, juntos.</p>
+</section>
+
+<section id="trilha">
+  <h2>6. Trilha Sonora</h2>
+  <p>Pra acompanhar a leitura, a música-tema deste dossiê é <strong>"Can't Take My Eyes Off You"</strong>, de Frankie Valli — e tem uma playlist inteira feita a dedo pra embalar os 2 anos.</p>
+  <div class="cards">
+    <div class="card" style="text-align:center">
+      <b>🎵 Playlist Completa</b><br>
+      Feita especialmente para este dossiê.
+      <div id="spotify-embed" style="margin-top:12px"></div>
+      <p class="caption" id="musicHint">🎧 a música começa assim que você tocar em qualquer lugar da página</p>
+      <a href="https://music.youtube.com/playlist?list=PLVbp1eYz6MNY&si=r1SU2QhygtFNiTb_&drli=1" target="_blank" rel="noopener" style="font-size:12px; color:var(--muted)">ou abrir no YouTube Music ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>Dossiê Estatístico — Kauã &amp; Estefane 💞 Versão Preliminar</footer>
+
+<script>
+function barChart(id, labels, values, h){
+  h = h || 230;
+  var w = 600, padL=38, padB=34, padT=22, padR=8;
+  var plotW = w-padL-padR, plotH = h-padT-padB;
+  var max = Math.max.apply(null, values);
+  var n = values.length, gap = plotW/n, bw = gap*0.6;
+  var bars = '';
+  for(var i=0;i<n;i++){
+    var bh = (values[i]/max)*plotH;
+    var x = padL + gap*i + (gap-bw)/2;
+    var y = padT + (plotH-bh);
+    bars += '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="5" fill="url(#g'+id+')"></rect>';
+    bars += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" class="bar-val">'+values[i].toLocaleString('pt-BR')+'</text>';
+    bars += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(h-padB+16).toFixed(1)+'" text-anchor="middle" class="bar-label">'+labels[i]+'</text>';
+  }
+  var svg = '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="gráfico">'
+    + '<defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0%" stop-color="var(--accent)"></stop><stop offset="100%" stop-color="var(--accent-dark)"></stop></linearGradient></defs>'
+    + bars + '</svg>';
+  document.getElementById(id).innerHTML = svg;
+}
+barChart('chartLen', ['1 pal.','2–3 pal.','4–6 pal.','7–12 pal.','13–25 pal.','26+ pal.'], [107035,98299,77659,32833,4923,1012]);
+barChart('chartMonths', ['04/2025','03/2025','12/2024','09/2024','08/2024','02/2025'], [23326,22794,21303,20700,19638,18275]);
+barChart('chartWeek', ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'], [52135,43967,43720,41787,43121,52107,64730]);
+
+var spotifyController = null;
+window.onSpotifyIframeApiReady = function(IFrameAPI){
+  var element = document.getElementById('spotify-embed');
+  var options = { uri: 'spotify:playlist:4aDwfecKBVlqkLubiqrgTx', width: '100%', height: '352' };
+  IFrameAPI.createController(element, options, function(EmbedController){
+    spotifyController = EmbedController;
+  });
+};
+function startMusicOnce(){
+  if (spotifyController){
+    spotifyController.play();
+    var hint = document.getElementById('musicHint');
+    if (hint) hint.style.display = 'none';
+  }
+  document.removeEventListener('click', startMusicOnce);
+  document.removeEventListener('touchstart', startMusicOnce);
+  document.removeEventListener('keydown', startMusicOnce);
+}
+document.addEventListener('click', startMusicOnce, {once:true});
+document.addEventListener('touchstart', startMusicOnce, {once:true});
+document.addEventListener('keydown', startMusicOnce, {once:true});
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
